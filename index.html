@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAIKO — Notte a Kisaragi</title>
+<style>
+:root{color-scheme:dark;--pink:#ff4d83;--red:#c92d54;--ink:#090a12;--panel:#171927;--muted:#a9adc1;--gold:#ffc96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29233c,#0b0c14 65%);color:#f7f3fa;font:16px/1.5 system-ui, sans-serif;min-height:100vh}
+main{width:min(1100px,94vw);margin:auto;padding:28px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.16em;color:#ff739c;text-shadow:0 0 24px #ff3c7755}.tag{color:var(--muted);font-size:.85rem}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1;margin:24px 0 8px}h2{margin:0 0 8px}.sub{color:var(--muted);max-width:680px}
+.panel{background:linear-gradient(145deg,#1b1e2d,#11131e);border:1px solid #ffffff19;border-radius:20px;padding:22px;box-shadow:0 20px 60px #0005}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+.mode{cursor:pointer;text-align:left;color:inherit;background:#1a1d2b;border:1px solid #ffffff20;border-radius:16px;padding:16px;transition:.18s}
+.mode:hover,.mode:focus{transform:translateY(-3px);border-color:var(--pink);outline:none}.mode b{display:block;font-size:1.15rem}.mode small{color:var(--muted)}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:var(--pink);color:#180b12;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#303449;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+.hud{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.chip{background:#272b3d;padding:7px 11px;border-radius:999px;font-size:.9rem}
+.scene{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}.stage{min-height:300px;position:relative;overflow:hidden;background:linear-gradient(#25283b,#151725 65%,#0d101b);border-radius:18px;border:1px solid #ffffff18;display:flex;align-items:end;justify-content:space-around;padding:20px 10px 0}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 70px,#ffffff08 71px 73px),linear-gradient(transparent 65%,#090a12 66%);pointer-events:none}
+.character{position:relative;width:130px;height:235px;display:flex;flex-direction:column;align-items:center;justify-content:end;z-index:1;filter:drop-shadow(0 10px 12px #0008)}
+.hair{width:91px;height:90px;border-radius:48% 48% 35% 35%;background:var(--hair,#171522);position:absolute;top:7px;z-index:3;box-shadow:inset 0 9px #ffffff18}
+.face{position:absolute;top:35px;width:68px;height:76px;border-radius:42% 42% 48% 48%;background:#f2c8bb;z-index:2;display:flex;justify-content:center;gap:17px;padding-top:32px}
+.eye{width:7px;height:10px;background:#28202a;border-radius:50%;box-shadow:0 0 0 2px #fff5}.blush{position:absolute;top:54px;width:12px;height:5px;border-radius:50%;background:#ed7d8b88}
+.body{width:94px;height:112px;border-radius:28px 28px 8px 8px;background:var(--dress,#303b5a);position:relative;z-index:1;border:2px solid #ffffff20}
+.tie{position:absolute;top:8px;left:40px;width:12px;height:28px;background:#d84d71;clip-path:polygon(50% 0,100% 20%,70% 100%,30% 100%,0 20%)}
+.nameplate{position:absolute;bottom:-24px;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-shadow:0 2px 6px #000}
+.saiko{--hair:#191322;--dress:#3a2549}.akira{--hair:#49352c;--dress:#35455d}.kimi{--hair:#b68a48;--dress:#59614a}.yui{--hair:#df8b22;--dress:#4c3028}
+.enemy .hair:after{content:"";position:absolute;left:0;right:0;top:48px;height:35px;background:#191322;clip-path:polygon(0 0,100% 0,75% 100%,55% 0,35% 100%,15% 0)}
+.log{min-height:190px;max-height:270px;overflow:auto;color:#d9d9e7}.log p{margin:0 0 9px;border-bottom:1px solid #ffffff10;padding-bottom:7px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.meter{height:9px;background:#34374a;border-radius:9px;overflow:hidden;margin:6px 0 12px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff4d83,#ffc96b);width:50%;transition:width .2s}
+.hidden{display:none!important}.footer{margin-top:24px;color:#81869e;font-size:.82rem}.selectrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}select{background:#292d40;color:white;border:1px solid #ffffff25;border-radius:10px;padding:9px}
+@media(max-width:720px){.scene{grid-template-columns:1fr}.stage{min-height:250px}.character{transform:scale(.88);transform-origin:bottom}}
+</style></head>
+<body><main>
+<div class="top"><div class="logo">SAIKO / KISARAGI</div><div class="tag">Prototipo grafico giocabile · v0.3</div></div>
+<section id="home">
+<h1>NOTTE A KISARAGI</h1><p class="sub">La scuola è vuota. I corridoi non lo sono. Scegli una modalità e cerca di arrivare alla fine.</p>
+<div class="selectrow"><label for="difficulty">Difficoltà</label><select id="difficulty"><option value="easy">Facile</option><option value="normal" selected>Normale</option><option value="nightmare">Incubo</option></select></div>
+<div class="grid">
+<button class="mode" data-mode="rivality"><b>01 · RIVALITY</b><small>Trova chiavi e pagine, evita Saiko e fuggi dalla scuola.</small></button>
+<button class="mode" data-mode="tsundere"><b>02 · TSUNDERE</b><small>Proteggi Kimi, gestisci il rapporto con Saiko e sopravvivi.</small></button>
+<button class="mode" data-mode="stalker"><b>03 · STALKER</b><small>Controlla la tensione e supera tre notti.</small></button>
+<button class="mode" data-mode="halloween"><b>04 · HALLOWEEN</b><small>Raccogli 90 zucche e scappa dalle trappole.</small></button>
+</div>
+<div class="panel"><h2>Personaggi</h2><p class="sub">Akira · Saiko · Kimi · Yui. I ritratti qui sotto sono illustrazioni stilizzate originali create con CSS per questa prima versione; non sono le texture ufficiali del gioco originale.</p></div>
+</section>
+<section id="game" class="hidden">
+<div class="top"><div><div class="tag" id="modeLabel">MODALITÀ</div><h2 id="modeTitle">Rivality</h2></div><button class="secondary" id="back">← Menu</button></div>
+<div class="hud" id="hud"></div>
+<div class="scene">
+<div class="stage" id="stage"></div>
+<div class="panel"><h2 id="sceneTitle">La scuola</h2><div class="log" id="log" aria-live="polite"></div><div class="actions" id="actions"></div></div>
+</div><div class="footer">Le azioni sono a turni: scegli un'azione per avanzare. Il prototipo salva la partita solo durante la sessione corrente.</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let mode="",s={};
+const names={rivality:"Rivality",tsundere:"Tsundere",stalker:"Stalker",halloween:"Halloween"};
+function say(t){const p=document.createElement("p");p.textContent=t;$("#log").prepend(p)}
+function chars(list){$("#stage").innerHTML=list.map(c=>'<div class="character '+c+' '+(c==="saiko"?"enemy":"")+'"><div class="hair"></div><div class="face"><i class="eye"></i><i class="eye"></i><i class="blush"></i></div><div class="body"><i class="tie"></i></div><div class="nameplate">'+c.toUpperCase()+'</div></div>').join("")}
+function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$("#actions").append(b)}
+function meter(label,v,max){return '<div class="chip">'+label+' '+v+'/'+max+'<div class="meter"><i style="width:'+Math.max(0,Math.min(100,v/max*100))+'%"></i></div></div>'}
+function hud(items){$("#hud").innerHTML=items.join("")}
+function finish(msg){say(msg);$("#actions").innerHTML="";btn("Ricomincia modalità",()=>start(mode));btn("Menu principale",home)}
+function home(){$("#game").classList.add("hidden");$("#home").classList.remove("hidden")}
+$("#back").onclick=home;
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));
+function start(m){mode=m;$("#home").classList.add("hidden");$("#game").classList.remove("hidden");$("#modeTitle").textContent=names[m];$("#modeLabel").textContent="SAIKO — NOTTE A KISARAGI";$("#log").innerHTML="";$("#actions").innerHTML="";
+const d=$("#difficulty").value;s={d,turn:0,over:false};
+if(m==="rivality")Object.assign(s,{hp:200,keys:0,pages:0,lighter:false,stun:0});
+if(m==="tsundere")Object.assign(s,{hp:200,kimi:100,aff:50,safe:0,hide:0});
+if(m==="stalker")Object.assign(s,{night:1,phase:0,tension:0});
+if(m==="halloween")Object.assign(s,{hp:100,pumpkins:0,costume:false,yui:true,skeleton:0});
+chars(m==="rivality"?["akira","saiko"]:m==="tsundere"?["akira","kimi","saiko"]:m==="stalker"?["akira","saiko"]:["akira","yui","saiko"]);
+say("Sei entrato nella modalità "+names[m]+". Le tue decisioni determinano se riuscirai a sopravvivere.");render()}
+function render(){if(s.over)return;$("#actions").innerHTML="";
+if(mode==="rivality"){hud([meter("Vita Akira",s.hp,200),'<span class="chip">Chiavi '+s.keys+'/3</span>','<span class="chip">Pagine '+s.pages+'/8</span>','<span class="chip">Accendino '+(s.lighter?"sì":"no")+'</span>']);$("#sceneTitle").textContent="Cerca una via d'uscita";
+btn("Esplora",()=>{const r=Math.random();if(s.stun>0){s.stun--;say("Saiko è ancora stordita: esplori senza essere disturbato.");}else if(Math.random()<.42){s.hp-=s.d==="nightmare"?45:s.d==="easy"?18:30;say("Saiko ti sorprende nel corridoio! Perdi punti vita.");}else if(r<.28&&!s.lighter){s.lighter=true;say("Hai trovato un accendino.");}else if(r<.62&&s.pages<8){s.pages++;say("Hai trovato una pagina ("+s.pages+"/8).");}else if(s.keys<3){s.keys++;say("Hai trovato una chiave ("+s.keys+"/3).");}else say("Non trovi nulla di utile.");tick()});
+btn("Contrattacca",()=>{if(s.stun){say("Saiko è già stordita.");}else if(Math.random()<.5){s.stun=2;say("Contrattacco riuscito: Saiko arretra.");}else{s.hp-=s.d==="nightmare"?65:45;say("Saiko anticipa la tua mossa!");}tick()});
+btn("Tenta la fuga",()=>{if(s.keys>=3){finish("VITTORIA — Hai aperto la porta con le tre chiavi!");return;}if(s.lighter&&s.pages>=8){finish("VITTORIA — Hai bruciato le pagine e spezzato il segreto.");return;}say("La fuga è bloccata. Ti servono 3 chiavi oppure accendino e 8 pagine.");tick()});
+}
+if(mode==="tsundere"){hud([meter("Akira",s.hp,200),meter("Kimi",s.kimi,100),'<span class="chip">Affetto Saiko '+s.aff+'%</span>','<span class="chip">Protezione '+s.safe+'/10</span>']);$("#sceneTitle").textContent=s.hide?"Nascondino":"Proteggi Kimi";
+if(s.hide){btn("Cerca Saiko",()=>{if(Math.random()<.58){s.hide=0;s.aff=Math.min(100,s.aff+15);say("Hai trovato Saiko. Per ora sembra essersi calmata.");}else{s.hide--;s.hp-=12;say("Non era qui. Il tempo stringe.");}if(s.hide===0&&s.hp<=0)finish("GAME OVER — Non sei riuscito a trovarla in tempo.");render()});btn("Aspetta",()=>{s.hide--;s.hp-=8;say("Resti nascosto. Il tempo scorre.");if(s.hide<=0)finish("GAME OVER — Saiko ti ha trovato.");else render()});}
+else{btn("Esplora con Saiko",()=>{if(Math.random()<.3){s.hp-=s.d==="nightmare"?45:25;say("Un incidente nel corridoio! Akira è ferito.");}else{s.aff=Math.min(100,s.aff+10);say("Un momento tranquillo: Saiko si fida un po' di più.");}s.safe++;render()});btn("Proteggi Kimi",()=>{s.kimi-=Math.random()<.18?15:0;s.aff=Math.min(100,s.aff+8);s.safe++;say("Ti metti davanti a Kimi. Lei è al sicuro e Saiko nota il tuo coraggio.");render()});btn("Gioca a nascondino",()=>{s.hide=4;say("Saiko si nasconde. Trovala prima che finisca il tempo.");render()});btn("Fuga finale",()=>{if(s.safe>=10&&s.kimi>0)finish("VITTORIA — Akira e Kimi sono riusciti a fuggire!");else say("Devi proteggere Kimi per "+(10-s.safe)+" turni ancora.");render()});}
+if(s.hp<=0||s.kimi<=0)finish("GAME OVER — Non siete riusciti a salvarvi.");
+}
+if(mode==="stalker"){hud(['<span class="chip">Notte '+s.night+'/3</span>','<span class="chip">Fase '+["Mattina","Pomeriggio","Tramonto","Sera","Notte"][s.phase]+'</span>',meter("Tensione",s.tension,100)]);$("#sceneTitle").textContent="Resisti fino all'alba";
+btn("Segui la routine",()=>{s.tension=Math.max(0,s.tension-5);say("Segui la routine scolastica. La tensione diminuisce.");render()});btn("Parla con una studentessa",()=>{if(Math.random()<.5){s.tension+=20;say("Scambiate qualche parola. Qualcuno vi osserva da lontano...");}else say("La studentessa prosegue per la sua strada.");render()});btn("Avanza il tempo",()=>{s.phase++;if(s.phase===5){s.phase=0;s.night++;s.tension=Math.max(0,s.tension-18);say("Hai superato una notte.");}if(s.night>3){finish("VITTORIA — Hai superato tre notti.");return;}if(s.tension>=(s.d==="nightmare"?75:100)){finish("GAME OVER — La tensione è esplosa: ti hanno trovato.");return;}render()});}
+if(mode==="halloween"){hud([meter("Vita Akira",s.hp,100),'<span class="chip">Zucche '+s.pumpkins+'/90</span>','<span class="chip">Costume '+(s.costume?"sì":"no")+'</span>','<span class="chip">Cicatrici '+(s.yui?0:1)+'</span>']);$("#sceneTitle").textContent="Halloween alla Kisaragi";
+btn("Esplora i corridoi",()=>{if(s.skeleton>0){s.hp-=5;s.skeleton--;say("Lo scheletro arancione ti rallenta.");}else if(Math.random()<.24){s.skeleton=2;say("Uno scheletro arancione ti afferra!");}else{const n=1+Math.floor(Math.random()*5);s.pumpkins=Math.min(90,s.pumpkins+n);say("Hai raccolto "+n+" zucche.");if(!s.costume&&Math.random()<.2){s.costume=true;say("Hai trovato un costume di Halloween.");}}tick();});
+btn("Controlla armadietto",()=>{if(s.yui){s.yui=false;s.hp-=20;say("Era una trappola! Yui ti assale.");}else say("L'armadietto è vuoto.");tick()});
+btn("Affronta Saiko",()=>{if(Math.random()<.5){s.hp=Math.min(100,s.hp+5);s.pumpkins=Math.min(90,s.pumpkins+2);say("La manovra riesce: Saiko arretra e trovi due zucche.");}else{s.hp-=s.d==="nightmare"?30:20;say("Saiko anticipa la tua mossa. Perdi energia.");}tick()});
+btn("Liberati dallo scheletro",()=>{if(s.skeleton){s.skeleton=0;say("Ti sei liberato!");}else say("Non sei bloccato.");render()});
+if(s.pumpkins>=90)finish("VITTORIA — Hai raccolto tutte le zucche e spezzato la maledizione!");if(s.hp<=0)finish("GAME OVER — L'incubo di Halloween ti ha sconfitto.");
+}
+}
+function tick(){if(mode==="rivality"&&s.hp<=0)finish("GAME OVER — Akira non è riuscito a fuggire.");else if(mode==="halloween"&&s.hp<=0)finish("GAME OVER — L'incubo di Halloween ti ha sconfitto.");else render()}
+</script></body></html>
