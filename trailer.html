@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAIKO — Trailer | Notte a Kisaragi</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05060a;color:#eee;font-family:Georgia,'Times New Roman',serif}
+:root{--pink:#e84c78;--red:#9c1f3b}
+#film{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#252333 0,#11121b 42%,#05060a 100%);isolation:isolate}
+.grain{position:absolute;inset:-50%;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}50%{transform:translate(2%,-1%)}100%{transform:translate(-1%,2%)}}
+.vignette{position:absolute;inset:0;box-shadow:inset 0 0 150px 55px #000;pointer-events:none}
+.scene{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8vw;opacity:0;visibility:hidden;transition:opacity 1s ease}
+.scene.active{opacity:1;visibility:visible}
+.copy{position:relative;z-index:5;max-width:900px;text-shadow:0 3px 20px #000}
+.kicker{font:700 11px/1.5 system-ui;letter-spacing:.42em;color:#e77b98;text-transform:uppercase}
+h1{font-size:clamp(44px,9vw,112px);line-height:.9;letter-spacing:.1em;margin:20px 0;text-transform:uppercase;font-weight:normal}
+h2{font-size:clamp(26px,5vw,58px);font-weight:normal;letter-spacing:.06em;margin:12px 0}
+p{font:clamp(13px,1.6vw,18px)/1.7 system-ui;color:#c5c3cc;letter-spacing:.04em}
+.rule{height:1px;width:90px;background:var(--pink);margin:24px auto}
+.hall{position:absolute;inset:0;perspective:500px;overflow:hidden;background:linear-gradient(#171725,#11121b 70%,#07080d)}
+.ceiling{position:absolute;top:0;left:10%;width:80%;height:48%;background:linear-gradient(160deg,#29283a,#11121b);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.floor{position:absolute;bottom:0;left:0;width:100%;height:42%;background:repeating-linear-gradient(90deg,transparent 0 12%,#ffffff08 12.2% 12.5%),linear-gradient(#11121b,#07080b)}
+.vanish{position:absolute;left:50%;top:43%;width:5px;height:5px;border-radius:50%;background:#ffcad8;box-shadow:0 0 40px 15px #e84c7866}
+.wall{position:absolute;top:8%;bottom:22%;width:24%;background:repeating-linear-gradient(180deg,#ffffff08 0 2px,transparent 2px 75px),linear-gradient(90deg,#252437,#171725)}
+.wall.left{left:0;clip-path:polygon(0 0,100% 20%,100% 85%,0 100%)}.wall.right{right:0;clip-path:polygon(0 20%,100% 0,100% 100%,0 85%)}
+.door{position:absolute;top:26%;width:11%;height:39%;border:5px solid #3c3948;background:linear-gradient(90deg,#080910,#22202d);box-shadow:inset 0 0 20px #000,0 0 18px #0008}.door.one{left:17%}.door.two{right:17%}
+.light{position:absolute;top:4%;left:50%;width:22%;height:28%;transform:translateX(-50%);background:radial-gradient(ellipse,#f7e7c2aa,transparent 70%);filter:blur(8px)}
+.char{position:absolute;bottom:8%;width:150px;height:270px;z-index:2;filter:drop-shadow(0 12px 18px #000);transform-origin:bottom center}
+.char .hair{position:absolute;top:0;left:24px;width:102px;height:104px;border-radius:48% 48% 28% 28%;background:var(--hair);z-index:3}
+.char .face{position:absolute;top:37px;left:42px;width:67px;height:78px;border-radius:45%;background:#e8c1b4;z-index:2}
+.char .eyes{position:absolute;top:39px;left:13px;width:43px;height:8px;border-left:7px solid #211a23;border-right:7px solid #211a23}
+.char .body{position:absolute;bottom:0;left:17px;width:117px;height:153px;border-radius:35px 35px 3px 3px;background:var(--dress);border-top:5px solid #ffffff25}
+.char.saiko{left:calc(50% + 80px);--hair:#17121f;--dress:#38243e;animation:saiko 7s ease-in-out infinite}
+.char.akira{left:calc(50% - 190px);--hair:#49352c;--dress:#34435a;transform:scale(.88)}
+.char.kimi{left:calc(50% - 210px);--hair:#b68a48;--dress:#555d48;transform:scale(.82)}
+.char.yui{left:calc(50% + 75px);--hair:#d98221;--dress:#493027;transform:scale(.9)}
+@keyframes saiko{0%,40%,100%{transform:translateX(0)}50%{transform:translateX(-35px)}65%{transform:translateX(-35px)}}
+.blackout{position:absolute;inset:0;background:#000;opacity:0;z-index:8;pointer-events:none}
+.scene.flash .blackout{animation:flash .65s ease}
+@keyframes flash{0%{opacity:0}15%{opacity:.9}35%{opacity:.2}55%{opacity:1}100%{opacity:0}}
+.controls{position:absolute;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;font:12px system-ui;color:#aaa}
+button{background:#151620d9;border:1px solid #ffffff35;color:#eee;border-radius:30px;padding:9px 16px;cursor:pointer;font:12px system-ui;letter-spacing:.08em}button:hover{border-color:var(--pink);color:#fff}
+.progress{position:absolute;bottom:0;left:0;height:2px;background:var(--pink);width:0;z-index:21}
+.credit{font:11px system-ui;letter-spacing:.2em;color:#8f8c9a;margin-top:30px}
+@media(max-width:600px){.char{transform:scale(.7)!important;bottom:7%}.char.saiko{left:55%}.char.akira{left:12%}.char.kimi{left:5%}.char.yui{left:55%}}
+</style></head>
+<body><div id="film">
+<div class="scene active" data-time="4"><div class="copy"><div class="kicker">Un gioco horror · Quattro modi per sopravvivere</div><h1>Notte a<br>Kisaragi</h1><div class="rule"></div><p>La scuola è vuota.<br>Almeno, così credevi.</p></div></div>
+<div class="scene" data-time="5"><div class="hall"><div class="ceiling"></div><div class="wall left"></div><div class="wall right"></div><div class="floor"></div><div class="door one"></div><div class="door two"></div><div class="light"></div><div class="vanish"></div><div class="char akira"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div></div><div class="copy"><div class="kicker">Rivality</div><h2>Tre chiavi. Otto pagine.<br>Una sola via d'uscita.</h2></div></div>
+<div class="scene" data-time="5"><div class="hall"><div class="ceiling"></div><div class="wall left"></div><div class="wall right"></div><div class="floor"></div><div class="door one"></div><div class="door two"></div><div class="light"></div><div class="char saiko"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div></div><div class="copy"><div class="kicker">Non sei solo nei corridoi</div><h2>Lei ti ha già trovato.</h2><p>Ascolta i passi. Scegli quando correre.</p></div></div>
+<div class="scene" data-time="5"><div class="hall"><div class="ceiling"></div><div class="wall left"></div><div class="wall right"></div><div class="floor"></div><div class="light"></div><div class="char akira"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div><div class="char kimi"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div><div class="char saiko"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div></div><div class="copy"><div class="kicker">Tsundere · Stalker</div><h2>Proteggi chi ti sta accanto.<br>Resisti fino all'alba.</h2><p>Ogni scelta può cambiare il finale.</p></div></div>
+<div class="scene" data-time="5"><div class="hall" style="background:radial-gradient(ellipse at 50% 70%,#66351d,#15101a 65%,#05060a)"><div class="floor"></div><div class="char akira"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div><div class="char yui"><div class="hair"></div><div class="face"><i class="eyes"></i></div><div class="body"></div></div></div><div class="copy"><div class="kicker">Halloween</div><h2>Novanta zucche.<br>Una scuola infestata.</h2><p>Yui è in agguato. E qualcosa ti trattiene.</p></div></div>
+<div class="scene" data-time="5"><div class="copy"><div class="kicker">Quattro modalità · Una notte senza fine</div><h1 style="color:#f5eaf0;text-shadow:0 0 28px #d52d60">SAIKO</h1><h2>NOTTE A KISARAGI</h2><div class="rule"></div><p>La porta è davanti a te.<br>Hai il coraggio di aprirla?</p><div class="credit">PROTOTIPO INDIPENDENTE · IN SVILUPPO</div></div></div>
+<div class="blackout"></div><div class="grain"></div><div class="vignette"></div><div class="progress" id="progress"></div>
+<div class="controls"><button id="play">PAUSA</button><button id="restart">RICOMINCIA</button><span id="counter">01 / 06</span><span>· AUDIO NON INCLUSO</span></div>
+</div>
+<script>
+const scenes=[...document.querySelectorAll(".scene")],bar=document.querySelector("#progress"),counter=document.querySelector("#counter"),play=document.querySelector("#play");let index=0,elapsed=0,running=true,last=performance.now(),duration=0;
+function show(i){index=(i+scenes.length)%scenes.length;scenes.forEach((s,n)=>s.classList.toggle("active",n===index));duration=Number(scenes[index].dataset.time);elapsed=0;counter.textContent=String(index+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");if(index===2){scenes[index].classList.remove("flash");void scenes[index].offsetWidth;scenes[index].classList.add("flash")}}
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(running){elapsed+=dt;bar.style.width=((index+elapsed/duration)/scenes.length*100)+"%";if(elapsed>=duration)show(index+1)}requestAnimationFrame(frame)}
+play.onclick=()=>{running=!running;play.textContent=running?"PAUSA":"RIPRENDI";last=performance.now()};
+document.querySelector("#restart").onclick=()=>{show(0);running=true;play.textContent="PAUSA";last=performance.now()};
+document.addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();play.click()}if(e.code==="ArrowRight")show(index+1);if(e.code==="ArrowLeft")show(index-1)});
+show(0);requestAnimationFrame(frame);
+</script></body></html>
